@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Crustum\AiInteraction\Model\Entity;
 
 use Cake\ORM\Entity;
+use Override;
 
 /**
  * Participant preference row.
@@ -23,7 +24,8 @@ class AiPreference extends Entity
      *
      * @var array<string, bool>
      */
-    protected array $_accessible = [
+    #[Override]
+    protected array $patchable = [
         'id' => false,
         'participant_type' => true,
         'participant_id' => true,

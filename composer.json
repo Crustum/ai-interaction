@@ -16,15 +16,15 @@
         }
     ],
     "require": {
-        "php": ">=8.4",
-        "cakephp/cakephp": "^5.4",
-        "crustum/cakephp-ai": "^2.1"
+        "php": ">=8.5",
+        "cakephp/cakephp": "6.x-dev",
+        "crustum/cakephp-ai": "3.x-dev"
     },
     "require-dev": {
         "boundwize/structarmed": "~0.19",
-        "cakedc/cakephp-phpstan": "^4.3",
-        "cakephp/cakephp-codesniffer": "^5.3",
-        "crustum/plugin-manifest": "^1.2",
+        "cakedc/cakephp-phpstan": "5.next-cake6-dev",
+        "cakephp/cakephp-codesniffer": "6.x-dev",
+        "crustum/plugin-manifest": "2.x-dev",
         "phpstan/phpstan": "^2.3",
         "phpunit/phpunit": "^12.5 | ^13.0",
         "rector/rector": "^2.7"
@@ -79,6 +79,19 @@
             "php-http/discovery": false
         }
     },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../Ai",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "vcs",
+            "url": "git@github.com:skie/cakephp-queue.git"
+        }
+    ],
     "minimum-stability": "dev",
     "prefer-stable": true
 }

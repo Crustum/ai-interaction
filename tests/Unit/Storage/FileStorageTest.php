@@ -305,7 +305,7 @@ final class FileStorageTest extends TestCase
         if ($linked) {
             try {
                 $this->expectException(RuntimeException::class);
-                (new FileStorage($this->directory))->write(
+                new FileStorage($this->directory)->write(
                     'sessions',
                     'known',
                     ['value'],
@@ -335,7 +335,7 @@ final class FileStorageTest extends TestCase
         if ($linked) {
             try {
                 $this->expectException(RuntimeException::class);
-                (new FileStorage($this->directory))->write(
+                new FileStorage($this->directory)->write(
                     'sessions',
                     'known',
                     ['replacement'],

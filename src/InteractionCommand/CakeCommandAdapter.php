@@ -415,7 +415,7 @@ final class CakeCommandAdapter implements CommandAdapterInterface, RenamesConver
     public function conversationExcerpt(string $conversationId, int $length = 60): ?string
     {
         /** @var \Crustum\Ai\Model\Entity\ConversationMessage|null $record */
-        $record = (new ConversationMessagesTable())->find()
+        $record = new ConversationMessagesTable()->find()
             ->where([
                 'conversation_id' => $conversationId,
                 'role' => MessageRole::User->value,
@@ -517,7 +517,7 @@ final class CakeCommandAdapter implements CommandAdapterInterface, RenamesConver
             $conditions['participant_id'] = (string)$this->participantId;
         }
 
-        $rows = (new ConversationMessagesTable())->find()
+        $rows = new ConversationMessagesTable()->find()
             ->select(['conversation_id'])
             ->distinct()
             ->where($conditions)

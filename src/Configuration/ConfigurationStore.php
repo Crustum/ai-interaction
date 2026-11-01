@@ -24,7 +24,7 @@ use const JSON_THROW_ON_ERROR;
  * Each user reads and writes only its own document. In-memory storage is the
  * default backend; file storage suits console hosts.
  */
-final class ConfigurationStore implements ConfigurationStoreInterface
+final readonly class ConfigurationStore implements ConfigurationStoreInterface
 {
     /**
      * Storage namespace for preference documents.
@@ -38,14 +38,14 @@ final class ConfigurationStore implements ConfigurationStoreInterface
      *
      * @var \Crustum\AiInteraction\Storage\StorageInterface
      */
-    private readonly StorageInterface $storage;
+    private StorageInterface $storage;
 
     /**
      * User owning the preferences.
      *
      * @var string
      */
-    private readonly string $userId;
+    private string $userId;
 
     /**
      * Creates a user-scoped preference store.

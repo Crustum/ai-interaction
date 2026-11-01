@@ -4,8 +4,6 @@ declare(strict_types=1);
 namespace Crustum\AiInteraction\Command;
 
 use Cake\Command\Command;
-use Cake\Console\Arguments;
-use Cake\Console\ConsoleIo;
 use Cake\Console\ConsoleOptionParser;
 use Crustum\Ai\Contracts\Agent;
 use Crustum\Ai\Contracts\RemembersConversations;
@@ -87,47 +85,41 @@ class AiChatCommand extends Command
     /**
      * Runs the chat loop.
      *
-     * @param \Cake\Console\Arguments $args Command arguments.
-     * @param \Cake\Console\ConsoleIo $io Console input-output.
      * @return int|null Exit code.
      */
-    public function execute(Arguments $args, ConsoleIo $io): ?int
+    public function execute(): ?int
     {
-        $agentClass = $args->getOption('agent');
-
+        $agentClass = $this->args->getOption('agent');
         if (!is_string($agentClass) || $agentClass === '' || !is_subclass_of($agentClass, Agent::class)) {
-            $io->error('An answering agent class name is required.');
+            $this->io->error('An answering agent class name is required.');
 
             return static::CODE_ERROR;
         }
 
-        $userId = $args->getOption('user');
-
+        $userId = $this->args->getOption('user');
         if (!is_string($userId) || $userId === '') {
-            $io->error('A participant user uuid is required. Pass --user with your user identifier.');
+            $this->io->error('A participant user uuid is required. Pass --user with your user identifier.');
 
             return static::CODE_ERROR;
         }
 
         if (preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/Di', $userId) !== 1) {
-            $io->error('The participant identifier must be a uuid matching your users table.');
+            $this->io->error('The participant identifier must be a uuid matching your users table.');
 
             return static::CODE_ERROR;
         }
 
-        $participantType = $args->getOption('type');
+        $participantType = $this->args->getOption('type');
         $participantType = is_string($participantType) && $participantType !== '' ? $participantType : 'console';
 
         $participant = (object)['id' => $userId];
-
         $agent = $this->makeAgent($agentClass);
-
         if ($agent instanceof RemembersConversations) {
             $agent = $agent->forUser($participant);
         }
 
         $store = new DatabaseConversationStore();
-        $commands = (new Commands())->addCommand([
+        $commands = new Commands()->addCommand([
             new ClearCommand(),
             new HelpCommand(),
             new LeaveCommand(),
@@ -150,10 +142,8 @@ class AiChatCommand extends Command
         $session = new Session($adapter);
         $session->boot();
 
-        $titler = new ConversationTitler($this->titleAgent((bool)$args->getOption('titles')));
-
-        $io->out('Type /help for commands, /exit to stop.');
-
+        $titler = new ConversationTitler($this->titleAgent((bool)$this->args->getOption('titles')));
+        $this->io->out('Type /help for commands, /exit to stop.');
         while (true) {
             $line = $this->readInput('> ');
 
@@ -170,7 +160,7 @@ class AiChatCommand extends Command
             if (str_starts_with($line, '/')) {
                 /** @var array{identifier: string, status: string, error: ?string, notices: list<string>, warnings: list<string>, errors: list<string>, selection: mixed, stopped: bool, conversationId: ?string} $response */
                 $response = $interceptor->intercept($line, $adapter);
-                $this->printResponse($io, $response);
+                $this->printResponse($response);
 
                 if ($response['stopped'] === true) {
                     break;
@@ -179,7 +169,7 @@ class AiChatCommand extends Command
                 continue;
             }
 
-            $io->out($agent->prompt(new UserMessage($line))->text);
+            $this->io->out($agent->prompt(new UserMessage($line))->text);
             $titler->titleUntitled($adapter);
         }
 
@@ -249,29 +239,28 @@ class AiChatCommand extends Command
     /**
      * Prints command response data.
      *
-     * @param \Cake\Console\ConsoleIo $io Console input-output.
      * @param array{identifier: string, status: string, error: ?string, notices: list<string>, warnings: list<string>, errors: list<string>, selection: mixed, stopped: bool, conversationId: ?string} $response Response data.
      * @return void
      */
-    private function printResponse(ConsoleIo $io, array $response): void
+    private function printResponse(array $response): void
     {
         foreach ($response['notices'] as $notice) {
-            $io->out($notice);
+            $this->io->out($notice);
         }
 
         foreach ($response['warnings'] as $warning) {
-            $io->warning($warning);
+            $this->io->warning($warning);
         }
 
         foreach ($response['errors'] as $error) {
-            $io->error($error);
+            $this->io->error($error);
         }
 
         $selection = $response['selection'];
 
         if ($selection instanceof Selection) {
             foreach ($selection->options as $option) {
-                $io->out($option->label . ' (' . $option->value . ')');
+                $this->io->out($option->label . ' (' . $option->value . ')');
             }
         }
     }

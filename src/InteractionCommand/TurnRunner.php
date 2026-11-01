@@ -289,7 +289,7 @@ final class TurnRunner
             return;
         }
 
-        (new ConversationTitler($this->titleAgent))->titleUntitled($this->adapter);
+        new ConversationTitler($this->titleAgent)->titleUntitled($this->adapter);
     }
 
     /**

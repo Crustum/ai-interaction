@@ -8,6 +8,7 @@ use Cake\TestSuite\TestCase;
 use Crustum\AiInteraction\Configuration\DbConfigurationStore;
 use InvalidArgumentException;
 use JsonSerializable;
+use Override;
 use RuntimeException;
 use stdClass;
 use function bin2hex;
@@ -28,6 +29,7 @@ final class DbConfigurationStoreTest extends TestCase
      *
      * @var array<string>
      */
+    #[Override]
     protected array $fixtures = ['plugin.Crustum/AiInteraction.AiPreferences'];
 
     /**

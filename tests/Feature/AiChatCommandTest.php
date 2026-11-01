@@ -121,7 +121,7 @@ final class AiChatCommandTest extends TestCase
 
         self::assertSame(AiChatCommand::CODE_SUCCESS, $code);
         self::assertSame($conversationId, $store->latestConversationId('console', $userId, StubChatAgent::class));
-        self::assertSame('Seeded topic', (new ConversationsTable())->get($conversationId)->title);
+        self::assertSame('Seeded topic', new ConversationsTable()->get($conversationId)->title);
     }
 
     public function testChatSkipsNamingWhenDisabled(): void

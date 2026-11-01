@@ -5,9 +5,7 @@ namespace Crustum\AiInteraction;
 
 use Cake\Console\CommandCollection;
 use Cake\Core\BasePlugin;
-use Cake\Core\ContainerInterface;
-use Cake\Core\PluginApplicationInterface;
-use Cake\Http\MiddlewareQueue;
+use Crustum\AiInteraction\Command\AiChatCommand;
 use Override;
 
 /**
@@ -15,24 +13,6 @@ use Override;
  */
 class AiInteractionPlugin extends BasePlugin
 {
-    /**
-     * @inheritDoc
-     */
-    #[Override]
-    public function bootstrap(PluginApplicationInterface $app): void
-    {
-        parent::bootstrap($app);
-    }
-
-    /**
-     * @inheritDoc
-     */
-    #[Override]
-    public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
-    {
-        return $middlewareQueue;
-    }
-
     /**
      * Registers plugin console commands.
      *
@@ -42,14 +22,6 @@ class AiInteractionPlugin extends BasePlugin
     #[Override]
     public function console(CommandCollection $commands): CommandCollection
     {
-        return $commands->add('ai agent', Command\AiChatCommand::class);
-    }
-
-    /**
-     * @inheritDoc
-     */
-    #[Override]
-    public function services(ContainerInterface $container): void
-    {
+        return $commands->add(AiChatCommand::defaultName(), AiChatCommand::class);
     }
 }

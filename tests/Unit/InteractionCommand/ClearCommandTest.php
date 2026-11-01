@@ -14,7 +14,7 @@ final class ClearCommandTest extends TestCase
 {
     public function testClearStartsAFreshConversationAndKeepsThePreviousRow(): void
     {
-        $commands = (new Commands())->addCommand([new ClearCommand()]);
+        $commands = new Commands()->addCommand([new ClearCommand()]);
         $adapter = new RecordingCommandAdapter($commands);
         $adapter->useConversation('conversation-current');
 
@@ -28,7 +28,7 @@ final class ClearCommandTest extends TestCase
 
     public function testRepeatedClearKeepsMovingForward(): void
     {
-        $commands = (new Commands())->addCommand([new ClearCommand()]);
+        $commands = new Commands()->addCommand([new ClearCommand()]);
         $adapter = new RecordingCommandAdapter($commands);
 
         $commands->run('/clear', '', $adapter);
