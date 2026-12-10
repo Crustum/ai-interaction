@@ -10,8 +10,10 @@ use Crustum\AiInteraction\InteractionCommand\Selection;
 use Crustum\AiInteraction\InteractionCommand\SelectionOption;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
+
 use function json_decode;
 use function json_encode;
+
 use const JSON_THROW_ON_ERROR;
 
 /**

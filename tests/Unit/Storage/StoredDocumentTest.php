@@ -5,6 +5,7 @@ namespace Crustum\AiInteraction\Test\Unit\Storage;
 
 use Crustum\AiInteraction\Storage\StoredDocument;
 use PHPUnit\Framework\TestCase;
+
 use function strlen;
 
 /**

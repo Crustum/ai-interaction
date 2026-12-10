@@ -10,6 +10,7 @@ use Crustum\Ai\Messages\UserMessage;
 use Crustum\Ai\Prompts\AgentPrompt;
 use Crustum\Ai\Responses\AgentResponse;
 use Throwable;
+
 use function bin2hex;
 use function random_bytes;
 

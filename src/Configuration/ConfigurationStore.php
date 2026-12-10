@@ -7,6 +7,7 @@ use Crustum\AiInteraction\Storage\StorageInterface;
 use Crustum\AiInteraction\Storage\StoredDocument;
 use InvalidArgumentException;
 use JsonException;
+
 use function array_key_exists;
 use function hash;
 use function is_array;
@@ -16,6 +17,7 @@ use function is_int;
 use function is_object;
 use function is_string;
 use function json_encode;
+
 use const JSON_THROW_ON_ERROR;
 
 /**

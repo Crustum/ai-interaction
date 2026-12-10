@@ -7,6 +7,7 @@ use Crustum\Ai\Messages\UserMessage;
 use Crustum\AiInteraction\Storage\StorageInterface;
 use Crustum\AiInteraction\Storage\StoredDocument;
 use UnexpectedValueException;
+
 use function array_is_list;
 use function array_key_last;
 use function array_keys;

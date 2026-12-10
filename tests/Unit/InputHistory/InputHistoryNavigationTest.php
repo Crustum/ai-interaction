@@ -7,6 +7,7 @@ use Crustum\Ai\Messages\UserMessage;
 use Crustum\AiInteraction\InputHistory\InputHistory;
 use Crustum\AiInteraction\Storage\InMemoryStorage;
 use PHPUnit\Framework\TestCase;
+
 use function array_map;
 
 /**

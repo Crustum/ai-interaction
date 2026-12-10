@@ -1,0 +1,36 @@
+{
+    "type": "block_actions",
+    "trigger_id": "13345224609.738474920.8088930838d88f008e2",
+    "user": {
+        "id": "U777",
+        "username": "acmecasey",
+        "name": "acmecasey"
+    },
+    "team": {
+        "id": "T777",
+        "enterprise_id": "E777"
+    },
+    "container": {
+        "type": "message",
+        "channel_id": "C777",
+        "message_ts": "1700000000.000600",
+        "thread_ts": "1700000000.000500",
+        "is_ephemeral": true
+    },
+    "response_url": "https://hooks.slack.com/actions/T777/1/abc",
+    "actions": [
+        {
+            "type": "static_select",
+            "action_id": "deploy-strategy",
+            "block_id": "strategy",
+            "selected_option": {
+                "text": {
+                    "type": "plain_text",
+                    "text": "Canary"
+                },
+                "value": "canary"
+            },
+            "action_ts": "1700000002.000000"
+        }
+    ]
+}

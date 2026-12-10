@@ -11,6 +11,7 @@ use Crustum\Ai\Messages\UserMessage;
 use Crustum\AiInteraction\Message\UserMessageFactory;
 use PHPUnit\Framework\TestCase;
 use UnexpectedValueException;
+
 use function collection;
 
 /**

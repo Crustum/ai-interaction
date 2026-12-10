@@ -11,6 +11,7 @@ use Crustum\AiInteraction\Storage\StorageInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use UnexpectedValueException;
+
 use function array_map;
 use function bin2hex;
 use function is_dir;

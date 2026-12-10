@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Crustum\AiInteraction\Storage;
 
 use InvalidArgumentException;
+
 use function is_string;
 use function preg_match;
 use function sprintf;

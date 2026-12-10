@@ -8,6 +8,7 @@ use Crustum\AiInteraction\InteractionCommand\CommandAdapterInterface;
 use Crustum\AiInteraction\InteractionCommand\ConversationMessages;
 use Crustum\AiInteraction\InteractionCommand\RenamesConversations;
 use Throwable;
+
 use function in_array;
 use function is_string;
 

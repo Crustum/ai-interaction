@@ -21,6 +21,7 @@ use Crustum\AiInteraction\InteractionCommand\TurnRunner;
 use Crustum\AiInteraction\Interruption\StopSignal;
 use Crustum\AiInteraction\Storage\InMemoryStorage;
 use PHPUnit\Framework\TestCase;
+
 use function bin2hex;
 use function iterator_to_array;
 use function random_bytes;

@@ -11,11 +11,13 @@ use JsonSerializable;
 use Override;
 use RuntimeException;
 use stdClass;
+
 use function bin2hex;
 use function fclose;
 use function fopen;
 use function is_resource;
 use function random_bytes;
+
 use const INF;
 use const NAN;
 

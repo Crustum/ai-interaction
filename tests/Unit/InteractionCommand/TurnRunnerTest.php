@@ -32,6 +32,7 @@ use Crustum\AiInteraction\Interruption\StopSignal;
 use Crustum\AiInteraction\Storage\InMemoryStorage;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
+
 use function collection;
 use function iterator_to_array;
 use function time;

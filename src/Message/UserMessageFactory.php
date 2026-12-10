@@ -8,6 +8,7 @@ use Crustum\Ai\Messages\MessageRole;
 use Crustum\Ai\Messages\ToolResultMessage;
 use Crustum\Ai\Messages\UserMessage;
 use UnexpectedValueException;
+
 use function array_key_exists;
 use function is_string;
 

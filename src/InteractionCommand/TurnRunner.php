@@ -14,6 +14,7 @@ use Crustum\AiInteraction\InputHistory\InputHistory;
 use Crustum\AiInteraction\Interruption\StopSignal;
 use Crustum\AiInteraction\Message\UserMessageProcessors;
 use Crustum\AiInteraction\Session\ConversationTitler;
+
 use function is_array;
 use function is_string;
 use function str_starts_with;
@@ -244,7 +245,7 @@ final class TurnRunner
         }
 
         if ($interrupted) {
-            yield new TurnNotice('Agent paused: approval or external tool results are required.');
+            yield new TurnNotice(__d('crustum/ai_interaction', 'Agent paused: approval or external tool results are required.'));
         } else {
             $this->maybeTitleConversation();
         }

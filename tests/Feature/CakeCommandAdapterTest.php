@@ -23,6 +23,7 @@ use Crustum\AiInteraction\InteractionCommand\ResumeCommand;
 use Crustum\AiInteraction\InteractionCommand\Selection;
 use Crustum\AiInteraction\Storage\InMemoryStorage;
 use PHPUnit\Framework\TestCase;
+
 use function bin2hex;
 use function mb_strlen;
 use function random_bytes;

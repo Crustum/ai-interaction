@@ -15,6 +15,7 @@ use Crustum\Ai\Storage\DatabaseConversationStore;
 use Crustum\AiInteraction\Command\AiChatCommand;
 use Crustum\AiInteraction\Test\Feature\Support\StubChatAgent;
 use PHPUnit\Framework\TestCase;
+
 use function implode;
 
 /**

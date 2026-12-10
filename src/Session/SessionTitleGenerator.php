@@ -10,12 +10,14 @@ use Crustum\Ai\Messages\UserMessage;
 use Crustum\Ai\Responses\AgentResponse;
 use Crustum\Ai\Responses\StructuredAgentResponse;
 use JsonException;
+
 use function array_key_exists;
 use function is_array;
 use function is_string;
 use function json_decode;
 use function json_encode;
 use function trim;
+
 use const JSON_THROW_ON_ERROR;
 use const JSON_UNESCAPED_UNICODE;
 
@@ -97,7 +99,7 @@ final readonly class SessionTitleGenerator
 
             if ($text === '') {
                 if ($message instanceof UserMessage && $message->attachments->count() > 0) {
-                    $text = '[Attachment]';
+                    $text = __d('crustum/ai_interaction', '[Attachment]');
                 } else {
                     continue;
                 }

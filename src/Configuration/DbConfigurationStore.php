@@ -7,6 +7,7 @@ use Crustum\AiInteraction\Model\Entity\AiPreference;
 use Crustum\AiInteraction\Model\Table\AiPreferencesTable;
 use InvalidArgumentException;
 use JsonException;
+
 use function is_array;
 use function is_bool;
 use function is_float;
@@ -15,6 +16,7 @@ use function is_object;
 use function is_string;
 use function json_decode;
 use function json_encode;
+
 use const JSON_PRESERVE_ZERO_FRACTION;
 use const JSON_THROW_ON_ERROR;
 

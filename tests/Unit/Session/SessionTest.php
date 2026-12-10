@@ -14,6 +14,7 @@ use Crustum\AiInteraction\Session\Session;
 use Crustum\AiInteraction\Storage\InMemoryStorage;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
+
 use function bin2hex;
 use function random_bytes;
 

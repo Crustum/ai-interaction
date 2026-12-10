@@ -1,0 +1,10 @@
+{
+    "command": "/status",
+    "text": "production",
+    "user_id": "U123",
+    "user_name": "acmejane",
+    "channel_id": "C123",
+    "team_id": "T123",
+    "trigger_id": "13345224609.738474920.8088930838d88f008e1",
+    "response_url": "https://hooks.slack.com/commands/T123/1234/abcd"
+}

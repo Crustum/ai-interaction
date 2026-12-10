@@ -1,0 +1,51 @@
+{
+    "botName": "acme_fixture_bot",
+    "botUserId": "9000000001",
+    "mention": {
+        "update_id": 2001,
+        "message": {
+            "message_id": 233,
+            "date": 1767225888,
+            "chat": {
+                "id": 8527593,
+                "type": "private",
+                "first_name": "Fixture User",
+                "username": "acme_fixture_user"
+            },
+            "from": {
+                "id": 8527593,
+                "is_bot": false,
+                "first_name": "Fixture User",
+                "username": "acme_fixture_user"
+            },
+            "text": "@acme_fixture_bot hello",
+            "entities": [
+                {
+                    "type": "mention",
+                    "offset": 0,
+                    "length": 21
+                }
+            ]
+        }
+    },
+    "followUp": {
+        "update_id": 2002,
+        "message": {
+            "message_id": 234,
+            "date": 1767225901,
+            "chat": {
+                "id": 8527593,
+                "type": "private",
+                "first_name": "Fixture User",
+                "username": "acme_fixture_user"
+            },
+            "from": {
+                "id": 8527593,
+                "is_bot": false,
+                "first_name": "Fixture User",
+                "username": "acme_fixture_user"
+            },
+            "text": "what can you do?"
+        }
+    }
+}

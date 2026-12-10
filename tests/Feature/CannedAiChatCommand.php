@@ -7,6 +7,7 @@ use Crustum\Ai\Contracts\Agent;
 use Crustum\AiInteraction\Command\AiChatCommand;
 use Crustum\AiInteraction\Storage\InMemoryStorage;
 use Crustum\AiInteraction\Storage\StorageInterface;
+
 use function array_shift;
 
 /**

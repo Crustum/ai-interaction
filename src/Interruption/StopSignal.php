@@ -7,6 +7,7 @@ use Closure;
 use Crustum\AiInteraction\Storage\StorageInterface;
 use InvalidArgumentException;
 use UnexpectedValueException;
+
 use function hrtime;
 use function is_bool;
 use function is_finite;

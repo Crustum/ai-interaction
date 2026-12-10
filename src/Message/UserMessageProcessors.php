@@ -5,6 +5,7 @@ namespace Crustum\AiInteraction\Message;
 
 use Crustum\Ai\Messages\UserMessage;
 use InvalidArgumentException;
+
 use function array_reverse;
 use function is_array;
 

@@ -7,6 +7,7 @@ use Crustum\AiInteraction\Storage\InMemoryStorage;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
+
 use function array_column;
 use function iterator_to_array;
 use function strlen;

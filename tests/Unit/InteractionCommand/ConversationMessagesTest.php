@@ -8,6 +8,7 @@ use Crustum\Ai\Storage\DatabaseConversationStore;
 use Crustum\AiInteraction\Agent\SessionTitleAgent;
 use Crustum\AiInteraction\InteractionCommand\ConversationMessages;
 use PHPUnit\Framework\TestCase;
+
 use function bin2hex;
 use function iterator_to_array;
 use function random_bytes;

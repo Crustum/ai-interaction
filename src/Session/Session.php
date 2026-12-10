@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Crustum\AiInteraction\Session;
 
 use Crustum\AiInteraction\InteractionCommand\CommandAdapterInterface;
+
 use function is_string;
 
 /**

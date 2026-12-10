@@ -16,6 +16,7 @@ use Crustum\Ai\Model\Table\ConversationMessagesTable;
 use Crustum\Ai\Model\Table\ConversationsTable;
 use Crustum\AiInteraction\Configuration\ConfigurationStoreInterface;
 use InvalidArgumentException;
+
 use function is_string;
 use function mb_strlen;
 use function mb_substr;
@@ -275,7 +276,7 @@ final class CakeCommandAdapter implements CommandAdapterInterface, RenamesConver
                 $this->participantId,
             )
         ) {
-            throw new InvalidArgumentException('The selected conversation does not belong to this participant.');
+            throw new InvalidArgumentException(__d('crustum/ai_interaction', 'The selected conversation does not belong to this participant.'));
         }
 
         $this->conversationId = $conversationId;
@@ -476,7 +477,7 @@ final class CakeCommandAdapter implements CommandAdapterInterface, RenamesConver
                 $this->participantId,
             )
         ) {
-            throw new InvalidArgumentException('The selected conversation does not belong to this participant.');
+            throw new InvalidArgumentException(__d('crustum/ai_interaction', 'The selected conversation does not belong to this participant.'));
         }
 
         $conversations = $this->conversationsTable();

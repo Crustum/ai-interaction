@@ -5,6 +5,7 @@ namespace Crustum\AiInteraction\Storage;
 
 use function json_encode;
 use function strlen;
+
 use const JSON_THROW_ON_ERROR;
 
 /**

@@ -14,6 +14,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use stdClass;
+
 use function bin2hex;
 use function fclose;
 use function fopen;
@@ -25,6 +26,7 @@ use function random_bytes;
 use function rmdir;
 use function sys_get_temp_dir;
 use function unlink;
+
 use const INF;
 use const NAN;
 

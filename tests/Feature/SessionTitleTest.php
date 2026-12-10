@@ -18,6 +18,7 @@ use Crustum\AiInteraction\Session\SessionTitleResult;
 use Crustum\JsonSchema\Contracts\JsonSchema;
 use Crustum\JsonSchema\Types\StringType;
 use PHPUnit\Framework\TestCase;
+
 use function collection;
 use function str_contains;
 
@@ -108,7 +109,7 @@ final class SessionTitleTest extends TestCase
 
     public function testTitleResultCarriesAnOptionalTitle(): void
     {
-        self::assertSame('Report review', (new SessionTitleResult('Report review'))->title);
-        self::assertNull((new SessionTitleResult())->title);
+        self::assertSame('Report review', new SessionTitleResult('Report review')->title);
+        self::assertNull(new SessionTitleResult()->title);
     }
 }
