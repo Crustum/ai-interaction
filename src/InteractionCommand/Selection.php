@@ -55,7 +55,7 @@ final readonly class Selection
         ?string $description = null,
     ) {
         if ($options === [] || !array_is_list($options)) {
-            throw new InvalidArgumentException('A selection must offer an ordered non-empty list of options.');
+            throw new InvalidArgumentException(__d('crustum/ai_interaction', 'A selection must offer an ordered non-empty list of options.'));
         }
 
         $this->command = $command;

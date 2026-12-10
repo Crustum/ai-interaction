@@ -74,7 +74,7 @@ final class SelectionTest extends TestCase
                 $adapter->notify($value);
             }
         };
-        $commands = (new Commands())->addCommand([$command]);
+        $commands = new Commands()->addCommand([$command]);
         $first = new RecordingCommandAdapter($commands);
 
         self::assertSame('completed', $commands->run('/choose', '', $first)?->status);

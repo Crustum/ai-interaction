@@ -1,0 +1,23 @@
+{
+    "update_id": 100003,
+    "callback_query": {
+        "id": "4382bfdwdsb323b2d9",
+        "from": {
+            "id": 12345,
+            "is_bot": false,
+            "first_name": "Jane",
+            "username": "janedoe"
+        },
+        "message": {
+            "message_id": 60,
+            "chat": {
+                "id": -1002001,
+                "type": "supergroup",
+                "title": "Support"
+            },
+            "date": 1700000002,
+            "text": "Refund request"
+        },
+        "data": "approve-refund|1042"
+    }
+}

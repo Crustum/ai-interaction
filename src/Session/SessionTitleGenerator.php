@@ -97,7 +97,7 @@ final readonly class SessionTitleGenerator
 
             if ($text === '') {
                 if ($message instanceof UserMessage && $message->attachments->count() > 0) {
-                    $text = '[Attachment]';
+                    $text = __d('crustum/ai_interaction', '[Attachment]');
                 } else {
                     continue;
                 }

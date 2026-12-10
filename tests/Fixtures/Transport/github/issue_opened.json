@@ -1,0 +1,25 @@
+{
+    "action": "opened",
+    "issue": {
+        "number": 42,
+        "title": "Deploys hang on the queue worker",
+        "body": "It happens on every release.",
+        "user": {
+            "login": "acmejane",
+            "type": "User"
+        },
+        "created_at": "2026-01-01T10:00:00Z",
+        "updated_at": "2026-01-01T10:00:00Z"
+    },
+    "repository": {
+        "name": "site",
+        "full_name": "acme/site",
+        "owner": {
+            "login": "acme"
+        }
+    },
+    "sender": {
+        "login": "acmejane",
+        "type": "User"
+    }
+}

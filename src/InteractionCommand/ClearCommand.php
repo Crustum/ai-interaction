@@ -46,7 +46,7 @@ final readonly class ClearCommand implements CommandInterface
      */
     public function describe(): string
     {
-        return 'Starts a new conversation, leaving the current one stored.';
+        return __d('crustum/ai_interaction', 'Starts a new conversation, leaving the current one stored.');
     }
 
     /**

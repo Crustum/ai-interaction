@@ -187,7 +187,7 @@ final class InputHistoryTest extends TestCase
 
         $this->expectException(UnexpectedValueException::class);
 
-        (new InputHistory($storage))->entries();
+        new InputHistory($storage)->entries();
     }
 
     public function testStoredAssistantMessagesAreRejectedAsInput(): void
@@ -197,7 +197,7 @@ final class InputHistoryTest extends TestCase
 
         $this->expectException(UnexpectedValueException::class);
 
-        (new InputHistory($storage))->entries();
+        new InputHistory($storage)->entries();
     }
 
     public function testStoredEntriesWithoutTextAreRejectedAsInput(): void
@@ -207,7 +207,7 @@ final class InputHistoryTest extends TestCase
 
         $this->expectException(UnexpectedValueException::class);
 
-        (new InputHistory($storage))->entries();
+        new InputHistory($storage)->entries();
     }
 
     /**

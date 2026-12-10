@@ -1,0 +1,19 @@
+{
+    "type": "event_callback",
+    "event_id": "Ev0002",
+    "team_id": "T123",
+    "authorizations": [
+        {
+            "user_id": "UBOT"
+        }
+    ],
+    "event": {
+        "type": "message",
+        "channel_type": "im",
+        "user": "U123",
+        "text": "hello bot",
+        "ts": "1700000000.000200",
+        "channel": "D123",
+        "event_ts": "1700000000.000200"
+    }
+}

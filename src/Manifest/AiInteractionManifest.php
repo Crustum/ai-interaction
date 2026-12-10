@@ -36,12 +36,10 @@ final class AiInteractionManifest
                     'reason' => 'Required crustum/cakephp-ai',
                 ],
             ]),
-
             ManifestOps::manifestMigrations(
                 $plugin,
                 $pluginPath . DIRECTORY_SEPARATOR . 'config' . DIRECTORY_SEPARATOR . 'Migrations',
             ),
-
             ManifestOps::manifestStarRepo($plugin, 'Crustum/ai-interaction'),
         );
     }

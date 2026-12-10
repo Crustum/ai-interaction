@@ -18,7 +18,7 @@
     "require": {
         "php": ">=8.4",
         "cakephp/cakephp": "^5.4",
-        "crustum/cakephp-ai": "^2.1"
+        "crustum/cakephp-ai": "^2.3"
     },
     "require-dev": {
         "boundwize/structarmed": "~0.19",

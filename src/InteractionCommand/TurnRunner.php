@@ -244,7 +244,7 @@ final class TurnRunner
         }
 
         if ($interrupted) {
-            yield new TurnNotice('Agent paused: approval or external tool results are required.');
+            yield new TurnNotice(__d('crustum/ai_interaction', 'Agent paused: approval or external tool results are required.'));
         } else {
             $this->maybeTitleConversation();
         }
@@ -289,7 +289,7 @@ final class TurnRunner
             return;
         }
 
-        (new ConversationTitler($this->titleAgent))->titleUntitled($this->adapter);
+        new ConversationTitler($this->titleAgent)->titleUntitled($this->adapter);
     }
 
     /**
