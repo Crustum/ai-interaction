@@ -123,7 +123,7 @@ class GitLabClient implements TransportInterface, SupportsChannels, SupportsHist
     {
         $signing = (string)($this->options['signingToken'] ?? '');
 
-        if ($signing !== '' && $signature !== '') {
+        if ($signing !== '') {
             return $this->verifySignature($body, $webhookId, $timestamp, $signature, $signing);
         }
 
