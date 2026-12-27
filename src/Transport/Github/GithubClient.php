@@ -179,7 +179,9 @@ class GithubClient implements TransportInterface, SupportsChannels, SupportsHist
     public function sendRaw(Target $target, string $body): SentRef
     {
         [$number, $reply] = $this->parseThread($target->threadId);
-        $path = $reply === null ? "issues/{$number}/comments" : "pulls/{$number}/comments/{$reply}/replies";
+        $path = $reply === null
+            ? 'issues/' . rawurlencode($number) . '/comments'
+            : 'pulls/' . rawurlencode($number) . '/comments/' . rawurlencode($reply) . '/replies';
 
         $result = $this->api('POST', $this->threadPath($target, $path), ['body' => $body]);
 
@@ -335,7 +337,9 @@ class GithubClient implements TransportInterface, SupportsChannels, SupportsHist
         $count = 0;
 
         $limit = $limit === null ? 500 : max(1, min($limit, 500));
-        $path = $reply === null ? "issues/{$number}/comments" : "pulls/{$number}/comments";
+        $path = $reply === null
+            ? 'issues/' . rawurlencode($number) . '/comments'
+            : 'pulls/' . rawurlencode($number) . '/comments';
 
         foreach ($this->pagesNewestFirst($this->threadPath($target, $path)) as $comments) {
             /** @var array<int, array<string, mixed>> $ordered */
@@ -361,7 +365,7 @@ class GithubClient implements TransportInterface, SupportsChannels, SupportsHist
         }
 
         if ($reply === null && $found && $count < $limit) {
-            $issue = $this->api('GET', $this->threadPath($target, "issues/{$number}"));
+            $issue = $this->api('GET', $this->threadPath($target, 'issues/' . rawurlencode($number)));
 
             yield $this->historyEnvelope($target, $issue, $this->messageId(static::ISSUE, $number));
         }
@@ -597,9 +601,9 @@ class GithubClient implements TransportInterface, SupportsChannels, SupportsHist
         [$type, $id] = array_pad(explode(':', $messageId, 2), 2, '');
 
         return $this->threadPath($target, match ($type) {
-            static::COMMENT => "issues/comments/{$id}",
-            static::REVIEW_COMMENT => "pulls/comments/{$id}",
-            static::ISSUE => "issues/{$id}",
+            static::COMMENT => 'issues/comments/' . rawurlencode($id),
+            static::REVIEW_COMMENT => 'pulls/comments/' . rawurlencode($id),
+            static::ISSUE => 'issues/' . rawurlencode($id),
             default => throw new GithubException(__d('crustum/ai_interaction', 'Unable to resolve the GitHub comment [{0}].', $messageId)),
         });
     }
@@ -895,7 +899,7 @@ class GithubClient implements TransportInterface, SupportsChannels, SupportsHist
                 $repositories = $scope === null ? [] : ['repositories' => [str_contains($scope, '/') ? substr($scope, (int)strrpos($scope, '/') + 1) : $scope]];
                 $created = $this->sendAsApp(
                     'POST',
-                    "app/installations/{$installation}/access_tokens",
+                    'app/installations/' . rawurlencode($installation) . '/access_tokens',
                     $repositories,
                 );
                 $token = $created['token'] ?? null;
