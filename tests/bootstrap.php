@@ -109,6 +109,14 @@ Cache::setConfig('_cake_model_', [
     'duration' => '+10 seconds',
 ]);
 
+Cache::setConfig('ai_interaction', [
+    'className' => 'File',
+    'path' => CACHE . 'ai_interaction/',
+    'prefix' => 'ai_interaction_test_',
+    'serialize' => true,
+    'duration' => '+1 hour',
+]);
+
 Cache::clear('_cake_model_');
 
 if (!getenv('db_dsn')) {

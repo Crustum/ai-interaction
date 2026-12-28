@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Crustum\AiInteraction\InteractionCommand;
 
 use InvalidArgumentException;
+use LogicException;
 use Throwable;
 use function is_array;
 use function str_starts_with;
@@ -88,16 +89,21 @@ final class Commands
     /**
      * Dispatches an identifier through admission, execution and completion.
      *
+     * Accepts the minimal bot adapter: full adapters stay valid (subtype),
+     * plain-bot adapters run `BotCommandInterface` commands. A stateful
+     * command requiring the full adapter on a bot adapter reports a
+     * failed execution instead of leaking a TypeError.
+     *
      * @template TOutput
      * @param string $identifier Slash-prefixed identifier.
      * @param string $value Raw text supplied by the adapter, preserved by dispatch.
-     * @param \Crustum\AiInteraction\InteractionCommand\CommandAdapterInterface<TOutput> $adapter Active adapter.
+     * @param \Crustum\AiInteraction\InteractionCommand\BotAdapterInterface<TOutput> $adapter Active adapter.
      * @return mixed Adapter output, or null when admission refuses the command. Null is also returned when admission refuses the command.
      */
     public function run(
         string $identifier,
         string $value,
-        CommandAdapterInterface $adapter,
+        BotAdapterInterface $adapter,
     ): mixed {
         $command = $this->named($identifier);
 
@@ -110,7 +116,15 @@ final class Commands
         }
 
         try {
-            $command->run($adapter, $value);
+            if ($command instanceof BotCommandInterface) {
+                $command->run($adapter, $value);
+            } else {
+                if (!$adapter instanceof CommandAdapterInterface) {
+                    throw new LogicException(__d('crustum/ai_interaction', 'Command [{0}] requires a full CommandAdapterInterface.', $identifier));
+                }
+
+                $command->run($adapter, $value);
+            }
 
             $execution = CommandExecution::completed($identifier);
         } catch (Throwable $throwable) {

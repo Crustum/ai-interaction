@@ -49,7 +49,7 @@ final readonly class ResumeCommand implements CommandInterface
      */
     public function describe(): string
     {
-        return 'Lets you choose a stored conversation to resume.';
+        return __d('crustum/ai_interaction', 'Lets you choose a stored conversation to resume.');
     }
 
     /**
@@ -70,7 +70,7 @@ final readonly class ResumeCommand implements CommandInterface
         $summaries = $adapter->conversationSummaries();
 
         if ($summaries === []) {
-            $adapter->warn('There is no earlier conversation to return to yet.');
+            $adapter->warn(__d('crustum/ai_interaction', 'There is no earlier conversation to return to yet.'));
 
             return;
         }
@@ -85,7 +85,7 @@ final readonly class ResumeCommand implements CommandInterface
             );
         }
 
-        $adapter->requestSelection(new Selection($this->name(), 'Conversations', $options));
+        $adapter->requestSelection(new Selection($this->name(), __d('crustum/ai_interaction', 'Conversations'), $options));
     }
 
     /**
@@ -106,13 +106,13 @@ final readonly class ResumeCommand implements CommandInterface
                 $adapter->participantId(),
             )
         ) {
-            $adapter->error('No conversation is named by that key.');
+            $adapter->error(__d('crustum/ai_interaction', 'No conversation is named by that key.'));
 
             return;
         }
 
         if (!$adapter->agent() instanceof RemembersConversations) {
-            $adapter->error('The current agent cannot continue conversations.');
+            $adapter->error(__d('crustum/ai_interaction', 'The current agent cannot continue conversations.'));
 
             return;
         }
@@ -139,10 +139,10 @@ final readonly class ResumeCommand implements CommandInterface
         }
 
         if ($adapter instanceof CakeCommandAdapter) {
-            return $adapter->conversationExcerpt($conversation->id) ?? RenamesConversations::DEFAULT_TITLE;
+            return $adapter->conversationExcerpt($conversation->id) ?? __d('crustum/ai_interaction', 'New conversation');
         }
 
-        return $title === '' ? RenamesConversations::DEFAULT_TITLE : $title;
+        return $title === '' ? __d('crustum/ai_interaction', 'New conversation') : $title;
     }
 
     /**

@@ -55,7 +55,7 @@ final class ConversationMessagesTest extends TestCase
         );
 
         $messages = iterator_to_array(
-            (new ConversationMessages($store, $conversationId))->messages(),
+            new ConversationMessages($store, $conversationId)->messages(),
             false,
         );
 
@@ -84,7 +84,7 @@ final class ConversationMessagesTest extends TestCase
         );
 
         $messages = iterator_to_array(
-            (new ConversationMessages($store, $conversationId, 1))->messages(),
+            new ConversationMessages($store, $conversationId, 1)->messages(),
             false,
         );
 
@@ -94,7 +94,7 @@ final class ConversationMessagesTest extends TestCase
     public function testMissingConversationReadsEmpty(): void
     {
         $messages = iterator_to_array(
-            (new ConversationMessages(new DatabaseConversationStore(), 'missing', 10))->messages(),
+            new ConversationMessages(new DatabaseConversationStore(), 'missing', 10)->messages(),
             false,
         );
 

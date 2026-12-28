@@ -28,7 +28,7 @@ final class ResumeCommandTest extends TestCase
             participant: $participant,
         );
         $conversationId = $adapter->conversationStore()->storeConversation('users', 'user-1', 'First');
-        $commands = (new Commands())->addCommand([new ResumeCommand()]);
+        $commands = new Commands()->addCommand([new ResumeCommand()]);
 
         $execution = $commands->run('/resume', $conversationId, $adapter);
 
@@ -49,7 +49,7 @@ final class ResumeCommandTest extends TestCase
             participantId: 'user-1',
             participant: (object)['id' => 'user-1'],
         );
-        $commands = (new Commands())->addCommand([new ResumeCommand()]);
+        $commands = new Commands()->addCommand([new ResumeCommand()]);
 
         $execution = $commands->run('/resume', 'missing', $adapter);
 
@@ -70,7 +70,7 @@ final class ResumeCommandTest extends TestCase
             participant: (object)['id' => 'user-1'],
         );
         $foreignId = $adapter->conversationStore()->storeConversation('users', 'user-2', 'Foreign');
-        $commands = (new Commands())->addCommand([new ResumeCommand()]);
+        $commands = new Commands()->addCommand([new ResumeCommand()]);
 
         $execution = $commands->run('/resume', $foreignId, $adapter);
 
@@ -90,7 +90,7 @@ final class ResumeCommandTest extends TestCase
             participantId: 'user-1',
             participant: (object)['id' => 'user-1'],
         );
-        $commands = (new Commands())->addCommand([new ResumeCommand()]);
+        $commands = new Commands()->addCommand([new ResumeCommand()]);
 
         $execution = $commands->run('/resume', '', $adapter);
 
@@ -114,7 +114,7 @@ final class ResumeCommandTest extends TestCase
             new Conversation(['id' => 'first', 'title' => 'First', 'modified' => new DateTime('-1 day')]),
             new Conversation(['id' => 'second', 'title' => '', 'modified' => null]),
         ];
-        $commands = (new Commands())->addCommand([new ResumeCommand('/return')]);
+        $commands = new Commands()->addCommand([new ResumeCommand('/return')]);
 
         $execution = $commands->run('/return', '', $adapter);
 
@@ -141,7 +141,7 @@ final class ResumeCommandTest extends TestCase
             participant: (object)['id' => 'user-1'],
         );
         $conversationId = $adapter->conversationStore()->storeConversation('users', 'user-1', 'First');
-        $commands = (new Commands())->addCommand([new ResumeCommand()]);
+        $commands = new Commands()->addCommand([new ResumeCommand()]);
 
         $execution = $commands->run('/resume', $conversationId, $adapter);
 

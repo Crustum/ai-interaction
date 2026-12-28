@@ -1,0 +1,18 @@
+{
+    "type": "event_callback",
+    "event_id": "Ev0001",
+    "team_id": "T123",
+    "authorizations": [
+        {
+            "user_id": "UBOT"
+        }
+    ],
+    "event": {
+        "type": "app_mention",
+        "user": "U123",
+        "text": "<@UBOT> help me with the deploy",
+        "ts": "1700000000.000100",
+        "channel": "C123",
+        "event_ts": "1700000000.000100"
+    }
+}

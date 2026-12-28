@@ -55,11 +55,11 @@ final class SessionTitleTest extends TestCase
         SessionTitleAgent::fake([['title' => 'Report review']]);
         $input = new UserMessage('Expanded skill instructions');
 
-        $title = (new SessionTitleGenerator(new SessionTitleAgent(), [
+        $title = new SessionTitleGenerator(new SessionTitleAgent(), [
             $input,
             new AssistantMessage('The report needs revision.'),
             new ToolResultMessage(collection([])),
-        ]))->generate();
+        ])->generate();
 
         self::assertSame('Report review', $title);
         SessionTitleAgent::assertPrompted(
@@ -77,7 +77,7 @@ final class SessionTitleTest extends TestCase
         SessionTitleAgent::fake([['title' => null]]);
 
         self::assertNull(
-            (new SessionTitleGenerator(new SessionTitleAgent(), [new UserMessage('ciao, /caveman')]))->generate(),
+            new SessionTitleGenerator(new SessionTitleAgent(), [new UserMessage('ciao, /caveman')])->generate(),
         );
     }
 
@@ -85,9 +85,9 @@ final class SessionTitleTest extends TestCase
     {
         SessionTitleAgent::fake([]);
 
-        self::assertNull((new SessionTitleGenerator(new SessionTitleAgent()))->generate());
+        self::assertNull(new SessionTitleGenerator(new SessionTitleAgent())->generate());
         self::assertNull(
-            (new SessionTitleGenerator(new SessionTitleAgent(), [new UserMessage('   ')]))->generate(),
+            new SessionTitleGenerator(new SessionTitleAgent(), [new UserMessage('   ')])->generate(),
         );
         SessionTitleAgent::assertNeverPrompted();
     }
@@ -108,7 +108,7 @@ final class SessionTitleTest extends TestCase
 
     public function testTitleResultCarriesAnOptionalTitle(): void
     {
-        self::assertSame('Report review', (new SessionTitleResult('Report review'))->title);
-        self::assertNull((new SessionTitleResult())->title);
+        self::assertSame('Report review', new SessionTitleResult('Report review')->title);
+        self::assertNull(new SessionTitleResult()->title);
     }
 }

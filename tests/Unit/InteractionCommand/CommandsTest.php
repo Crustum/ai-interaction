@@ -28,7 +28,7 @@ final class CommandsTest extends TestCase
         });
         $last = $this->command('/last', static function (): void {
         });
-        $commands = (new Commands())->addCommand([$first, $duplicate, $last]);
+        $commands = new Commands()->addCommand([$first, $duplicate, $last]);
         $value = " \tline one\n  line two \t";
 
         $execution = $commands->run('/review', $value, new RecordingCommandAdapter());
@@ -44,7 +44,7 @@ final class CommandsTest extends TestCase
 
     public function testLookupIsExactWithoutPrefixOrCaseNormalization(): void
     {
-        $commands = (new Commands())->addCommand([$this->command('/review', static function (): never {
+        $commands = new Commands()->addCommand([$this->command('/review', static function (): never {
             self::fail('An unknown identifier must not execute.');
         })]);
 
@@ -60,7 +60,7 @@ final class CommandsTest extends TestCase
     public function testFailureKeepsOriginalExceptionAndDispatcherRemainsUsable(): void
     {
         $failure = new RuntimeException('Command failed');
-        $commands = (new Commands())->addCommand([
+        $commands = new Commands()->addCommand([
             $this->command('/broken', static function () use ($failure): never {
                 throw $failure;
             }),
@@ -119,7 +119,7 @@ final class CommandsTest extends TestCase
             }
         };
 
-        self::assertSame($output, (new Commands())->run('/missing', '', $adapter));
+        self::assertSame($output, new Commands()->run('/missing', '', $adapter));
     }
 
     public function testRefusalUsesTheFirstMatchingCommandWithoutDispatchOrCompletion(): void
@@ -171,7 +171,7 @@ final class CommandsTest extends TestCase
             }
         };
 
-        self::assertNull(((new Commands())->addCommand([$first, $duplicate]))->run('/duplicate', '', $adapter));
+        self::assertNull((new Commands()->addCommand([$first, $duplicate]))->run('/duplicate', '', $adapter));
         self::assertSame(['Refused by this Adapter.'], $adapter->warnings);
         self::assertSame([], $adapter->notices);
     }
@@ -180,7 +180,7 @@ final class CommandsTest extends TestCase
     {
         $failure = new RuntimeException('Command failed after its notice.');
         $output = CommandExecution::completed('/adapter-output');
-        $commands = (new Commands())->addCommand([
+        $commands = new Commands()->addCommand([
             $this->command('/healthy', static function (string $value, CommandAdapterInterface $adapter): void {
                 $adapter->notify($value);
             }),
@@ -266,7 +266,7 @@ final class CommandsTest extends TestCase
                 throw new RuntimeException('Admission failures do not complete.');
             }
         };
-        $commands = (new Commands())->addCommand($this->command('/review', static function (): never {
+        $commands = new Commands()->addCommand($this->command('/review', static function (): never {
             self::fail('The Command cannot run after an admission failure.');
         }));
 
@@ -281,7 +281,7 @@ final class CommandsTest extends TestCase
     public function testCompletionExceptionsPropagateWithoutBeingRetriedAsCommandFailures(): void
     {
         $failure = new RuntimeException('Completion failed.');
-        $commands = (new Commands())->addCommand([
+        $commands = new Commands()->addCommand([
             $this->command('/healthy', static function (): void {
             }),
             $this->command('/broken', static function (): never {
@@ -334,7 +334,7 @@ final class CommandsTest extends TestCase
             });
             foreach ([$command, [$command]] as $mount) {
                 try {
-                    (new Commands())->addCommand($mount);
+                    new Commands()->addCommand($mount);
                     self::fail('A slashless identifier must fail at mounting.');
                 } catch (InvalidArgumentException $exception) {
                     self::assertStringContainsString('slash', $exception->getMessage());
@@ -348,7 +348,7 @@ final class CommandsTest extends TestCase
         foreach (['/', '//review', '/Review', '/two words'] as $name) {
             $command = $this->command($name, static function (): void {
             });
-            self::assertSame($command, ((new Commands())->addCommand($command))->named($name));
+            self::assertSame($command, (new Commands()->addCommand($command))->named($name));
         }
     }
 

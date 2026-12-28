@@ -1,0 +1,14 @@
+{
+    "object_kind": "emoji",
+    "event_name": "emoji",
+    "user": {"id": 5, "name": "Acme Jane", "username": "acmejane"},
+    "project": {"id": 1, "path_with_namespace": "acme/site"},
+    "object_attributes": {
+        "id": 77,
+        "name": "thumbsup",
+        "action": "award",
+        "created_at": "2026-01-02T09:05:00Z",
+        "awardable_id": 5001
+    },
+    "note": {"id": 5001}
+}

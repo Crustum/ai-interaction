@@ -92,7 +92,7 @@ final class InMemoryStorageTest extends TestCase
 
     public function testAMissingDocumentIsNull(): void
     {
-        self::assertNull((new InMemoryStorage())->read('history', 'current'));
+        self::assertNull(new InMemoryStorage()->read('history', 'current'));
     }
 
     public function testDocumentsAreIsolatedByNamespaceAndKey(): void
@@ -173,7 +173,7 @@ final class InMemoryStorageTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
 
-        (new InMemoryStorage())->write(
+        new InMemoryStorage()->write(
             'sessions',
             'known',
             ['value'],

@@ -56,8 +56,8 @@ final readonly class ConversationTitler
         }
 
         try {
-            $messages = (new ConversationMessages($adapter->conversationStore(), $conversationId))->messages();
-            $title = (new SessionTitleGenerator($this->titles, $messages))->generate();
+            $messages = new ConversationMessages($adapter->conversationStore(), $conversationId)->messages();
+            $title = new SessionTitleGenerator($this->titles, $messages)->generate();
         } catch (Throwable) {
             return;
         }

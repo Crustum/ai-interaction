@@ -20,7 +20,7 @@ final class UserMessageProcessorsTest extends TestCase
         $original = new UserMessage('Original text');
         $first = $this->processor('A');
         $second = $this->processor('B');
-        $processing = (new UserMessageProcessors())->addProcessor([$first, $second]);
+        $processing = new UserMessageProcessors()->addProcessor([$first, $second]);
 
         $prepared = $processing->forAgent($original);
         $displayed = $processing->forDisplay($prepared);
@@ -49,7 +49,7 @@ final class UserMessageProcessorsTest extends TestCase
         $second = $this->processor('B');
         $third = $this->processor('C');
         $fourth = $this->processor('D');
-        $processing = (new UserMessageProcessors())->addProcessor($first);
+        $processing = new UserMessageProcessors()->addProcessor($first);
 
         self::assertSame($processing, $processing->addProcessor($second));
         self::assertSame($processing, $processing->addProcessor([$third, $fourth]));
@@ -68,7 +68,7 @@ final class UserMessageProcessorsTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
 
-        (new UserMessageProcessors())->addProcessor([new stdClass()]);
+        new UserMessageProcessors()->addProcessor([new stdClass()]);
     }
 
     /**

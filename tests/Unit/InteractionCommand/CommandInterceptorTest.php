@@ -16,7 +16,7 @@ final class CommandInterceptorTest extends TestCase
 {
     public function testOrdinaryInputBypassesDispatch(): void
     {
-        $commands = (new Commands())->addCommand([
+        $commands = new Commands()->addCommand([
             $this->command('/resume', 'resumed'),
             $this->command('/help', 'helped'),
         ]);
@@ -31,7 +31,7 @@ final class CommandInterceptorTest extends TestCase
 
     public function testSlashPrefixedInputDispatchesWithPreservedValue(): void
     {
-        $commands = (new Commands())->addCommand([$this->command('/resume', 'resumed')]);
+        $commands = new Commands()->addCommand([$this->command('/resume', 'resumed')]);
         $adapter = new RecordingCommandAdapter($commands);
         $interceptor = new CommandInterceptor($commands);
 
@@ -44,7 +44,7 @@ final class CommandInterceptorTest extends TestCase
 
     public function testBareIdentifierDispatchesWithEmptyValue(): void
     {
-        $commands = (new Commands())->addCommand([$this->command('/help', 'helped')]);
+        $commands = new Commands()->addCommand([$this->command('/help', 'helped')]);
         $adapter = new RecordingCommandAdapter($commands);
         $interceptor = new CommandInterceptor($commands);
 

@@ -1,0 +1,26 @@
+{
+    "update_id": 100002,
+    "message": {
+        "message_id": 56,
+        "from": {
+            "id": 12345,
+            "is_bot": false,
+            "first_name": "Jane",
+            "username": "janedoe"
+        },
+        "chat": {
+            "id": 12345,
+            "type": "private",
+            "first_name": "Jane"
+        },
+        "date": 1700000001,
+        "text": "/status@acme_bot production",
+        "entities": [
+            {
+                "type": "bot_command",
+                "offset": 0,
+                "length": 16
+            }
+        ]
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "object_kind": "merge_request",
+    "event_type": "merge_request",
+    "user": {"id": 5, "name": "Acme Jane", "username": "acmejane"},
+    "project": {"id": 1, "path_with_namespace": "acme/site"},
+    "object_attributes": {
+        "id": 99,
+        "iid": 17,
+        "title": "Add the driver",
+        "description": "Adds the GitLab driver.",
+        "action": "open",
+        "state": "opened"
+    }
+}

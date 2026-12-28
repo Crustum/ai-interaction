@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Crustum\AiInteraction;
 
+use Cake\Cache\Cache;
 use Cake\Console\CommandCollection;
 use Cake\Core\BasePlugin;
 use Cake\Core\ContainerInterface;
@@ -22,6 +23,16 @@ class AiInteractionPlugin extends BasePlugin
     public function bootstrap(PluginApplicationInterface $app): void
     {
         parent::bootstrap($app);
+
+        if (Cache::getConfig('ai_interaction') === null) {
+            Cache::setConfig('ai_interaction', [
+                'className' => 'File',
+                'path' => TMP . 'ai_interaction_cache' . DS,
+                'prefix' => 'ai_interaction_',
+                'serialize' => true,
+                'duration' => '+1 hour',
+            ]);
+        }
     }
 
     /**

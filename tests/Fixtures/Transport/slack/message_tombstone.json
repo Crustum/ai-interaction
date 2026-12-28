@@ -1,0 +1,29 @@
+{
+    "type": "event_callback",
+    "event_id": "Ev0006",
+    "api_app_id": "A123",
+    "authorizations": [
+        {
+            "user_id": "UBOT"
+        }
+    ],
+    "event": {
+        "type": "message",
+        "subtype": "message_changed",
+        "hidden": true,
+        "channel": "C123",
+        "channel_type": "channel",
+        "ts": "1700000080.000000",
+        "event_ts": "1700000080.000000",
+        "message": {
+            "type": "message",
+            "subtype": "tombstone",
+            "text": "This message was deleted.",
+            "user": "USLACKBOT",
+            "hidden": true,
+            "ts": "1700000000.000300",
+            "thread_ts": "1700000000.000100",
+            "reply_count": 1
+        }
+    }
+}

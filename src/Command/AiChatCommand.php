@@ -62,24 +62,24 @@ class AiChatCommand extends Command
     protected function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
     {
         return $parser
-            ->setDescription('Chat with an agent using slash-commands.')
+            ->setDescription(__d('crustum/ai_interaction', 'Chat with an agent using slash-commands.'))
             ->addOption('agent', [
                 'short' => 'a',
-                'help' => 'Agent class name answering prompts.',
+                'help' => __d('crustum/ai_interaction', 'Agent class name answering prompts.'),
                 'required' => true,
             ])
             ->addOption('user', [
                 'short' => 'u',
-                'help' => 'Participant uuid scoping history and conversations.',
+                'help' => __d('crustum/ai_interaction', 'Participant uuid scoping history and conversations.'),
             ])
             ->addOption('type', [
                 'short' => 't',
-                'help' => 'Participant type.',
+                'help' => __d('crustum/ai_interaction', 'Participant type.'),
                 'default' => 'console',
             ])
             ->addOption('titles', [
                 'boolean' => true,
-                'help' => 'Generate conversation titles from the first turns.',
+                'help' => __d('crustum/ai_interaction', 'Generate conversation titles from the first turns.'),
                 'default' => false,
             ]);
     }
@@ -96,7 +96,7 @@ class AiChatCommand extends Command
         $agentClass = $args->getOption('agent');
 
         if (!is_string($agentClass) || $agentClass === '' || !is_subclass_of($agentClass, Agent::class)) {
-            $io->error('An answering agent class name is required.');
+            $io->error(__d('crustum/ai_interaction', 'An answering agent class name is required.'));
 
             return static::CODE_ERROR;
         }
@@ -104,13 +104,13 @@ class AiChatCommand extends Command
         $userId = $args->getOption('user');
 
         if (!is_string($userId) || $userId === '') {
-            $io->error('A participant user uuid is required. Pass --user with your user identifier.');
+            $io->error(__d('crustum/ai_interaction', 'A participant user uuid is required. Pass --user with your user identifier.'));
 
             return static::CODE_ERROR;
         }
 
         if (preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/Di', $userId) !== 1) {
-            $io->error('The participant identifier must be a uuid matching your users table.');
+            $io->error(__d('crustum/ai_interaction', 'The participant identifier must be a uuid matching your users table.'));
 
             return static::CODE_ERROR;
         }
@@ -127,7 +127,7 @@ class AiChatCommand extends Command
         }
 
         $store = new DatabaseConversationStore();
-        $commands = (new Commands())->addCommand([
+        $commands = new Commands()->addCommand([
             new ClearCommand(),
             new HelpCommand(),
             new LeaveCommand(),
@@ -152,7 +152,7 @@ class AiChatCommand extends Command
 
         $titler = new ConversationTitler($this->titleAgent((bool)$args->getOption('titles')));
 
-        $io->out('Type /help for commands, /exit to stop.');
+        $io->out(__d('crustum/ai_interaction', 'Type /help for commands, /exit to stop.'));
 
         while (true) {
             $line = $this->readInput('> ');

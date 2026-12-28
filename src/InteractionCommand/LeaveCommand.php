@@ -42,7 +42,7 @@ final readonly class LeaveCommand implements ConcurrentCommandInterface
      */
     public function describe(): string
     {
-        return 'Stops the interaction.';
+        return __d('crustum/ai_interaction', 'Stops the interaction.');
     }
 
     /**

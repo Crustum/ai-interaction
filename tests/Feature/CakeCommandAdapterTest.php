@@ -69,7 +69,7 @@ final class CakeCommandAdapterTest extends TestCase
 
         return new CakeCommandAdapter(
             $agent,
-            (new Commands())->addCommand([new ClearCommand(), new HelpCommand(), new LeaveCommand()]),
+            new Commands()->addCommand([new ClearCommand(), new HelpCommand(), new LeaveCommand()]),
             new DatabaseConversationStore(),
             static function (Agent $agent, UserMessage $prompt) use (&$prompts): void {
                 $prompts[] = (string)$prompt->content;
@@ -212,7 +212,7 @@ final class CakeCommandAdapterTest extends TestCase
             new UserMessage('Migrate the orders table'),
         );
 
-        $output = (new Commands())->addCommand([new ResumeCommand()])->run('/resume', '', $adapter);
+        $output = new Commands()->addCommand([new ResumeCommand()])->run('/resume', '', $adapter);
         $selection = $output['selection'];
 
         self::assertInstanceOf(Selection::class, $selection);

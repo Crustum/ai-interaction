@@ -524,7 +524,7 @@ final class TurnRunnerTest extends TestCase
     {
         $storage = new InMemoryStorage();
         $history = new InputHistory($storage);
-        $commands = (new Commands())->addCommand([
+        $commands = new Commands()->addCommand([
             new class implements CommandInterface {
                 /**
                  * Returns the slash-prefixed identifier.

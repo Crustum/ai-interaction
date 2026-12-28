@@ -1,0 +1,20 @@
+{
+    "type": "event_callback",
+    "event_id": "Ev0003",
+    "team_id": "T123",
+    "authorizations": [
+        {
+            "user_id": "UBOT"
+        }
+    ],
+    "event": {
+        "type": "message",
+        "channel_type": "channel",
+        "user": "U123",
+        "text": "deploy api to production",
+        "ts": "1700000000.000300",
+        "thread_ts": "1700000000.000100",
+        "channel": "C123",
+        "event_ts": "1700000000.000300"
+    }
+}
