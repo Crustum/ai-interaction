@@ -47,5 +47,8 @@ final class GitLabVerificationTest extends GitLabTransportTestCase
         $client = $this->newClient(['signingToken' => $signing, 'webhookSecret' => 'shh']);
 
         self::assertFalse($client->verify('{}', 'id-1', (string)time(), 'v1,invalid', 'shh'));
+
+        // A missing signature must not fall back to the secret token either.
+        self::assertFalse($client->verify('{}', 'id-1', (string)time(), '', 'shh'));
     }
 }

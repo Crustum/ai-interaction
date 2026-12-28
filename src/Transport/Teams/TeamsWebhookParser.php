@@ -174,6 +174,8 @@ class TeamsWebhookParser
             return null;
         }
 
-        return (float)Chronos::parse($timestamp, 'UTC')->getTimestamp();
+        $parsed = Chronos::parse($timestamp, 'UTC');
+
+        return (float)$parsed->getTimestamp() + (int)$parsed->format('u') / 1_000_000;
     }
 }

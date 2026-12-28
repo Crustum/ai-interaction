@@ -32,6 +32,16 @@ final class TeamsWebhookParserTest extends TeamsTransportTestCase
         self::assertSame(1700000000, (int)$envelope->sentAt);
     }
 
+    public function testKeepsFractionalSecondsInTheSentAtTimestamp(): void
+    {
+        $payload = $this->transportPayload('teams/personal_message');
+        $payload['timestamp'] = '2023-11-14T22:13:20.123Z';
+
+        [$envelope] = $this->parser->parse($payload);
+
+        self::assertEqualsWithDelta(1700000000.123, $envelope->sentAt, 0.000001);
+    }
+
     public function testSplitsAChannelReplyChainAndStripsTheBotMention(): void
     {
         [$envelope] = $this->parser->parse($this->transportPayload('teams/channel_mention'));

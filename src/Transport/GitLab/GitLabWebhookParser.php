@@ -183,20 +183,21 @@ class GitLabWebhookParser
         $noteId = (string)($note['id'] ?? $attributes['awardable_id'] ?? '');
 
         $user = is_array($payload['user'] ?? null) ? $payload['user'] : [];
+        $action = ($attributes['action'] ?? 'award') === 'revoke' ? 'revoke' : 'award';
 
         return [new InboundEnvelope(
             target: new Target($project),
             user: $this->client->userRef($user),
             text: '',
             raw: '',
-            eventId: 'emoji:' . $project . ':' . ($attributes['id'] ?? $name),
+            eventId: 'emoji:' . $action . ':' . $project . ':' . ($attributes['id'] ?? $name),
             sentAt: $this->client->timestamp((string)($attributes['created_at'] ?? '')),
             isMention: false,
             isDirectMessage: false,
             rawPayload: $payload,
             reaction: [
                 'emoji' => $name,
-                'added' => ($attributes['action'] ?? 'award') !== 'revoke',
+                'added' => $action !== 'revoke',
                 'messageId' => $noteId === '' ? null : 'note:' . $noteId,
             ],
         )];

@@ -104,6 +104,24 @@ final class GitLabWebhookParserTest extends GitLabTransportTestCase
         self::assertSame('thumbsup', $envelope->reaction['emoji']);
         self::assertTrue($envelope->reaction['added']);
         self::assertSame('note:5001', $envelope->reaction['messageId']);
+        self::assertSame('emoji:award:acme/site:77', $envelope->eventId);
+    }
+
+    public function testRevokeEmojiCarriesADistinctEventIdFromAward(): void
+    {
+        $this->GitLabFake();
+
+        $payload = $this->transportPayload('gitlab/emoji_hook');
+
+        [$award] = $this->parser->parse($payload);
+
+        $payload['object_attributes']['action'] = 'revoke';
+
+        [$revoke] = $this->parser->parse($payload);
+
+        self::assertFalse($revoke->reaction['added']);
+        self::assertSame('emoji:revoke:acme/site:77', $revoke->eventId);
+        self::assertNotSame($award->eventId, $revoke->eventId);
     }
 
     /**

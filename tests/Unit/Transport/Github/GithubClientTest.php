@@ -381,6 +381,22 @@ final class GithubClientTest extends GithubTransportTestCase
         self::assertSame('@acmejane', $this->client->mention('acmejane'));
     }
 
+    public function testEncodesMessageIdsInCommentPaths(): void
+    {
+        self::assertSame(
+            'repos/acme/site/issues/comments/12%2F..%2F..%2Fadmin',
+            $this->client->commentPath($this->target(), 'comment:12/../../admin'),
+        );
+        self::assertSame(
+            'repos/acme/site/pulls/comments/9%20x',
+            $this->client->commentPath($this->target(), 'review_comment:9 x'),
+        );
+        self::assertSame(
+            'repos/acme/site/issues/4%3A2',
+            $this->client->commentPath($this->target(), 'issue:4:2'),
+        );
+    }
+
     public function testTalksToAGithubEnterpriseApiWhenOneIsConfigured(): void
     {
         $this->githubMock('GET', 'https://github.example.com/api/v3/repos/acme/site/installation', $this->githubJson(['id' => 678]));

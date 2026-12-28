@@ -138,7 +138,7 @@ class SlackWebhookParser
     {
         /** @var array<string, mixed> $event */
         $event = (array)($payload['event'] ?? []);
-        $botUserId = (string)Hash::get($payload, 'authorizations.0.user_id', '');
+        $botUserId = (string)Hash::get($payload, 'authorizations.0.user_id', '') ?: $this->botUserId;
         $eventId = isset($payload['event_id']) ? (string)$payload['event_id'] : null;
         $appId = (string)($payload['api_app_id'] ?? '');
 

@@ -131,6 +131,17 @@ final class WebhookParserTest extends TransportTestCase
         self::assertTrue($envelope->isMention);
     }
 
+    public function testDetectsMentionsFromTheSeededBotIdentityWithoutAuthorizations(): void
+    {
+        $payload = $this->transportPayload('slack/channel_message');
+        unset($payload['authorizations']);
+        $payload['event']['text'] = '<@UBOT> deploy api';
+
+        [$envelope] = $this->parser->parse($payload);
+
+        self::assertTrue($envelope->isMention);
+    }
+
     public function testNormalizesPlainChannelMessages(): void
     {
         [$envelope] = $this->parser->parse($this->transportPayload('slack/channel_message'));
