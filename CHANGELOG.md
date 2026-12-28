@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1]
+
+### Fixed
+
+- GitLab emoji reactions: awarding and revoking an emoji on a note now produce distinct event ids (`GitLabWebhookParser`). Both directions previously shared the same id, so downstream consumers could not tell an award from a revoke by event id alone.
+- GitLab webhook verification fails closed when a signing token is configured (`GitLabClient`). Deliveries that cannot be verified against the configured token are now rejected instead of being accepted.
+- GitHub API request paths now encode interpolated segments (`GithubClient`). Values containing separators or other unsafe characters no longer break the request path or silently address a different endpoint.
+- Slack webhook parsing falls back to the seeded bot identity when no bot user is resolved (`SlackWebhookParser`). Messages from the seeded bot are no longer misattributed or dropped during mention handling.
+- Teams envelope timestamps keep their fractional seconds (`TeamsWebhookParser`). Timestamps were cast to whole seconds and discarded sub-second precision; the microsecond component is now preserved for downstream mappers.
+
 ## [1.1.0]
 
 ### Added
